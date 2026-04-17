@@ -44,7 +44,7 @@ export function ContactForm() {
                             Get in touch with our team
                         </h2>
                         <p className="text-lg text-muted-foreground mb-8">
-                            Have questions about Pay-R? We&apos;re here to help. Fill out the form and we&apos;ll be in touch shortly.
+                            Have questions about Meru Garden Lodge? We&apos;re here to help. Fill out the form and we&apos;ll be in touch shortly.
                         </p>
 
                         <div className="space-y-6">
@@ -54,7 +54,7 @@ export function ContactForm() {
                                 </div>
                                 <div>
                                     <h3 className="font-medium text-foreground">Email us</h3>
-                                    <p className="text-muted-foreground">support@pay-r.com</p>
+                                    <p className="text-muted-foreground">support@merugardenlodge.com</p>
                                 </div>
                             </div>
                             <div className="flex items-start gap-4">

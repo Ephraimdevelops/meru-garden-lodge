@@ -1,84 +1,112 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Twitter, Linkedin, Github, ArrowUpRight } from "lucide-react";
+import { Instagram, Facebook, MessageCircle } from "lucide-react";
 
 export function Footer() {
-    return (
-        <footer className="bg-background border-t border-white/10 pt-20 pb-10 relative overflow-hidden">
-            {/* Background Glow */}
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
+    const quickLinks = [
+        { name: "Home", href: "/" },
+        { name: "Rooms", href: "/rooms" },
+        { name: "Experiences", href: "/experiences" },
+        { name: "Our Story", href: "/about" },
+        { name: "Blog", href: "/blog" },
+        { name: "Book Now", href: "/book-now" },
+    ];
 
-            <div className="container mx-auto px-4 md:px-6 relative z-10">
-                <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-20">
-                    {/* Brand & Vision */}
-                    <div className="max-w-md space-y-6">
-                        <Link href="/" className="relative h-32 w-96 block transition-transform duration-300 hover:scale-105">
-                            <Image
-                                src="/images/logo-color.png"
-                                alt="Pay-R Logo"
-                                fill
-                                className="object-contain dark:hidden"
-                            />
-                            <Image
-                                src="/images/logo-white.png"
-                                alt="Pay-R Logo"
-                                fill
-                                className="object-contain hidden dark:block"
-                            />
+    const socialLinks = [
+        { icon: <Instagram className="w-5 h-5" />, href: "https://instagram.com", label: "Instagram" },
+        { icon: <Facebook className="w-5 h-5" />, href: "https://facebook.com", label: "Facebook" },
+        { icon: <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>, href: "https://tripadvisor.com", label: "TripAdvisor" },
+        { icon: <MessageCircle className="w-5 h-5" />, href: "https://wa.me/255123456789", label: "WhatsApp" },
+    ];
+
+    return (
+        <footer className="bg-[#1E1A16] text-white">
+            <div className="container mx-auto px-5 md:px-8 py-16">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+
+                    {/* Left: Logo + Tagline */}
+                    <div>
+                        <Link href="/" className="flex items-center gap-3 mb-6 group">
+                            <div className="relative w-[180px] h-[55px] transition-transform duration-500 group-hover:scale-[1.02]">
+                                <Image 
+                                    src="/images/logo-nav.png" 
+                                    alt="Meru Garden Lodge" 
+                                    fill 
+                                    className="object-contain object-left invert brightness-200 contrast-125"
+                                />
+                            </div>
                         </Link>
-                        <p className="text-xl text-muted-foreground font-light leading-relaxed">
-                            Building the operating system for the modern workforce.
-                            Simple, intelligent, and human-centric.
+                        <p
+                            className="text-white/50 text-sm leading-relaxed mt-2"
+                            style={{ fontFamily: "var(--font-serif), Cormorant Garamond, serif", fontStyle: "italic", fontSize: "16px" }}
+                        >
+                            Karibu sana — Tengeru, Arusha, Tanzania.
                         </p>
-                        <div className="flex gap-4 pt-4">
-                            {[Twitter, Github, Linkedin].map((Icon, i) => (
-                                <a key={i} href="#" className="w-12 h-12 rounded-full bg-card/50 border border-white/10 flex items-center justify-center text-muted-foreground hover:bg-foreground hover:text-background transition-all duration-300 hover:scale-110">
-                                    <Icon className="w-5 h-5" />
+                    </div>
+
+                    {/* Center: Quick Links */}
+                    <div className="flex flex-col items-start md:items-center">
+                        <p
+                            className="text-white/40 text-xs font-bold uppercase tracking-[3px] mb-5"
+                            style={{ fontFamily: "Arial, sans-serif" }}
+                        >
+                            Quick Links
+                        </p>
+                        <nav className="flex flex-col gap-2">
+                            {quickLinks.map((link) => (
+                                <Link
+                                    key={link.name}
+                                    href={link.href}
+                                    className="text-white/60 hover:text-[#B8854B] text-sm transition-colors"
+                                    style={{ fontFamily: "var(--font-sans), Inter, sans-serif" }}
+                                >
+                                    {link.name}
+                                </Link>
+                            ))}
+                        </nav>
+                    </div>
+
+                    {/* Right: Social Icons */}
+                    <div className="flex flex-col items-start md:items-end">
+                        <p
+                            className="text-white/40 text-xs font-bold uppercase tracking-[3px] mb-5"
+                            style={{ fontFamily: "Arial, sans-serif" }}
+                        >
+                            Follow Us
+                        </p>
+                        <div className="flex gap-3">
+                            {socialLinks.map((social) => (
+                                <a
+                                    key={social.label}
+                                    href={social.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={social.label}
+                                    className="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:bg-[#B8854B] hover:text-white hover:border-[#B8854B] transition-all duration-300"
+                                >
+                                    {social.icon}
                                 </a>
                             ))}
                         </div>
                     </div>
-
-                    {/* Minimal Navigation */}
-                    <div className="grid grid-cols-2 gap-16">
-                        <div>
-                            <h3 className="font-medium text-foreground mb-6">Platform</h3>
-                            <ul className="space-y-4">
-                                {["Features", "Security", "Pricing", "Changelog"].map((item) => (
-                                    <li key={item}>
-                                        <Link href="#" className="text-muted-foreground hover:text-foreground transition-colors flex items-center group">
-                                            {item}
-                                            <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all" />
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 className="font-medium text-foreground mb-6">Company</h3>
-                            <ul className="space-y-4">
-                                {["About", "Careers", "Contact", "Legal"].map((item) => (
-                                    <li key={item}>
-                                        <Link href={item === "About" ? "/company" : item === "Contact" ? "/contact" : "#"} className="text-muted-foreground hover:text-foreground transition-colors flex items-center group">
-                                            {item}
-                                            <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all" />
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
                 </div>
+            </div>
 
-                {/* Bottom Bar */}
-                <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
-                    <p className="text-muted-foreground/60 text-sm font-light">
-                        © 2024 Pay-R Inc. Crafted with care.
+            {/* Bottom Bar */}
+            <div className="border-t border-white/8">
+                <div className="container mx-auto px-5 md:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p
+                        className="text-white/30 text-xs"
+                        style={{ fontFamily: "Arial, sans-serif" }}
+                    >
+                        © {new Date().getFullYear()} Meru Garden Lodge. All rights reserved.
                     </p>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground/60">
-                        <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                        All systems operational
-                    </div>
+                    <p
+                        className="text-white/30 text-xs italic text-center md:text-right"
+                        style={{ fontFamily: "Georgia, serif" }}
+                    >
+                        Sustainability is at the heart of everything we do.
+                    </p>
                 </div>
             </div>
         </footer>

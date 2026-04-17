@@ -80,7 +80,7 @@ export function MobileAppPreview() {
 
                             <Image
                                 src="/images/app-background.png"
-                                alt="Team using Pay-R Mobile App"
+                                alt="Team using Meru Garden Lodge Mobile App"
                                 fill
                                 className="object-contain drop-shadow-2xl"
                                 sizes="(max-width: 768px) 100vw, 600px"

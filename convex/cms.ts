@@ -220,7 +220,7 @@ export const createBlogPost = mutation({
             // Auto-create a default admin user for development
             const newUserId = await ctx.db.insert("users", {
                 name: "System Admin",
-                email: "admin@pay-r.com",
+                email: "admin@merugardenlodge.com",
                 role: "admin",
             });
             user = await ctx.db.get(newUserId);

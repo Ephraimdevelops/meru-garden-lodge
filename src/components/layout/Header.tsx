@@ -2,12 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, ArrowRight, Sparkles, ChevronDown, Calculator, FileText, Blocks } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { cn } from "@/lib/utils";
 import Image from "next/image";
-import { DemoRequestForm } from "@/components/forms/DemoRequestForm";
+import { Menu, X, Phone, Calendar } from "lucide-react";
 
 export function Header() {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -15,219 +11,174 @@ export function Header() {
 
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 10);
+            setIsScrolled(window.scrollY > 60);
         };
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    const resources = [
-        { name: "Blog", href: "/blog", icon: FileText, desc: "News & Articles" },
-        { name: "ROI Calculator", href: "/roi-calculator", icon: Calculator, desc: "Estimate Savings" },
-        { name: "Integrations", href: "/integrations", icon: Blocks, desc: "Connect Tools" },
+    // Lock body scroll when mobile menu is open
+    useEffect(() => {
+        if (isMobileMenuOpen) {
+            document.body.style.overflow = "hidden";
+        } else {
+            document.body.style.overflow = "";
+        }
+        return () => { document.body.style.overflow = ""; };
+    }, [isMobileMenuOpen]);
+
+    const navLinks = [
+        { name: "Home", href: "/" },
+        { name: "Rooms", href: "/rooms" },
+        { name: "Experiences", href: "/experiences" },
+        { name: "Our Story", href: "/about" },
+        { name: "Blog", href: "/blog" },
     ];
 
     return (
-        <div className="fixed top-0 left-0 right-0 z-50 flex flex-col">
-            {/* Top Notification Ticker */}
-            <div className="bg-primary text-primary-foreground py-2 px-4 text-center text-xs md:text-sm font-medium relative z-50 shadow-sm border-b border-white/10">
-                <div className="container mx-auto flex items-center justify-center gap-2">
-                    <span className="flex items-center gap-1.5 bg-white/20 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
-                        <Sparkles className="w-3 h-3" /> New
-                    </span>
-                    <span className="opacity-95">Discover our new AI-powered payroll features</span>
-                    <Link href="/features" className="inline-flex items-center gap-0.5 hover:underline decoration-white/50 underline-offset-4 ml-1 group">
-                        Learn more <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
-                    </Link>
-                </div>
-            </div>
-
-            {/* Main Navigation */}
+        <>
             <header
-                className={cn(
-                    "w-full transition-all duration-200 border-b",
+                id="site-header"
+                className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${
                     isScrolled
-                        ? "bg-background/80 backdrop-blur-md border-border/50 py-3 shadow-sm"
-                        : "bg-background/0 border-transparent py-5"
-                )}
+                        ? "bg-white/95 backdrop-blur-md shadow-sm border-[#E5E0D8] py-1"
+                        : "bg-white/80 backdrop-blur-sm border-transparent py-3"
+                }`}
             >
-                <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-                    {/* Logo */}
-                    <Link href="/" className="relative h-20 w-64 lg:h-24 lg:w-80 transition-transform duration-300 hover:scale-105 shrink-0 block">
-                        <div className="relative w-full h-full">
-                            <Image
-                                src="/images/logo-color.png"
-                                alt="Pay-R Logo"
-                                fill
-                                className="object-contain dark:hidden object-left"
+                <div className="container mx-auto px-5 md:px-8 flex items-center justify-between">
+                    {/* Logo — using attached Meru Garden Lodge logo */}
+                    <Link href="/" className="flex items-center gap-3 group shrink-0">
+                        <div className="relative w-[200px] h-[60px] md:w-[260px] md:h-[70px] transition-transform duration-500 group-hover:scale-[1.02]">
+                            <Image 
+                                src="/images/logo-nav.png" 
+                                alt="Meru Garden Lodge — Where Mount Meru meets authentic Africa" 
+                                fill 
                                 priority
-                            />
-                            <Image
-                                src="/images/logo-white.png"
-                                alt="Pay-R Logo"
-                                fill
-                                className="object-contain hidden dark:block object-left"
-                                priority
+                                className="object-contain object-left"
                             />
                         </div>
                     </Link>
 
                     {/* Desktop Navigation */}
-                    <nav className="hidden lg:flex items-center space-x-2">
-                        <Link
-                            href="/features"
-                            className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors hover:bg-primary/5 px-3 py-2 rounded-lg"
-                        >
-                            Features
-                        </Link>
-                        <Link
-                            href="/mobile"
-                            className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors hover:bg-primary/5 px-3 py-2 rounded-lg"
-                        >
-                            Mobile App
-                        </Link>
-
-                        {/* Resources Dropdown */}
-                        <div className="relative group">
-                            <button className="flex items-center gap-1 text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors hover:bg-primary/5 px-3 py-2 rounded-lg outline-none">
-                                Resources <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
-                            </button>
-
-                            {/* Dropdown Content */}
-                            <div className="absolute top-full left-0 pt-2 w-64 opacity-0 translate-y-2 invisible group-hover:opacity-100 group-hover:translate-y-0 group-hover:visible transition-all duration-200 ease-out">
-                                <div className="bg-popover border border-border rounded-xl shadow-xl overflow-hidden p-1.5 ring-1 ring-black/5">
-                                    {resources.map((item) => (
-                                        <Link
-                                            key={item.name}
-                                            href={item.href}
-                                            className="flex items-start gap-3 p-3 rounded-lg hover:bg-accent hover:text-accent-foreground transition-colors group/item"
-                                        >
-                                            <div className="mt-0.5 p-1.5 bg-primary/10 rounded-md text-primary group-hover/item:bg-primary group-hover/item:text-white transition-colors">
-                                                <item.icon className="w-4 h-4" />
-                                            </div>
-                                            <div>
-                                                <div className="text-sm font-medium leading-none mb-1 text-foreground">{item.name}</div>
-                                                <div className="text-xs text-muted-foreground">{item.desc}</div>
-                                            </div>
-                                        </Link>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-
-                        <Link
-                            href="/company"
-                            className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors hover:bg-primary/5 px-3 py-2 rounded-lg"
-                        >
-                            Company
-                        </Link>
-                        <Link
-                            href="/contact"
-                            className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors hover:bg-primary/5 px-3 py-2 rounded-lg"
-                        >
-                            Contact
-                        </Link>
+                    <nav className="hidden lg:flex items-center absolute left-1/2 -translate-x-1/2">
+                        {navLinks.map((link) => (
+                            <Link
+                                key={link.name}
+                                href={link.href}
+                                className="px-5 py-2.5 text-[13px] uppercase tracking-[1.5px] font-semibold text-[#2A2420] hover:text-[#C8823A] transition-colors duration-300 relative group"
+                                style={{ fontFamily: "var(--font-sans), Inter, sans-serif" }}
+                            >
+                                {link.name}
+                                <span className="absolute bottom-1 left-5 right-5 h-[1px] bg-[#C8823A] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center" />
+                            </Link>
+                        ))}
                     </nav>
 
-                    {/* CTA Buttons */}
-                    <div className="hidden lg:flex items-center space-x-4">
-                        <Dialog>
-                            <DialogTrigger asChild>
-                                <Button className="h-10 px-6 rounded-lg bg-foreground text-background hover:bg-foreground/90 transition-colors">
-                                    Book a Demo
-                                </Button>
-                            </DialogTrigger>
-                            <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
-                                <DialogHeader>
-                                    <DialogTitle>Book a Live Demo</DialogTitle>
-                                    <div className="text-sm text-muted-foreground">
-                                        tell us a bit about yourself and we&apos;ll show you how Pay-R works.
-                                    </div>
-                                </DialogHeader>
-                                <DemoRequestForm />
-                            </DialogContent>
-                        </Dialog>
+                    {/* CTAs */}
+                    <div className="hidden lg:flex flex-row items-center gap-4">
+                        <a href="tel:+255123456789" className="flex items-center gap-2 text-[#2A2420] hover:text-[#C8823A] transition-colors px-2" style={{ fontFamily: "var(--font-sans), Inter, sans-serif" }}>
+                            <Phone className="w-4 h-4" />
+                            <span className="text-xs uppercase tracking-[1px] font-bold">+255 123 456</span>
+                        </a>
+                        <Link
+                            href="/book-now"
+                            className="bg-[#C8823A] text-white flex items-center gap-2 px-6 py-3 text-[13px] uppercase tracking-[1.5px] font-semibold hover:bg-[#1A4D2E] transition-all duration-400 group"
+                            style={{ fontFamily: "var(--font-sans), Inter, sans-serif" }}
+                        >
+                            <Calendar className="w-4 h-4 group-hover:-rotate-12 transition-transform duration-300" />
+                            Book Now
+                        </Link>
                     </div>
 
                     {/* Mobile Menu Button */}
                     <button
-                        className="lg:hidden p-2 text-foreground"
+                        className="lg:hidden p-2 text-[#2A2420]"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        aria-label="Toggle menu"
                     >
-                        {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                        {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
                     </button>
                 </div>
+            </header>
 
-                {/* Mobile Menu */}
-                {isMobileMenuOpen && (
-                    <div className="absolute top-full left-0 w-full bg-background border-b shadow-xl p-4 flex flex-col space-y-2 lg:hidden animate-in slide-in-from-top-2 duration-200 max-h-[85vh] overflow-y-auto">
-                        <Link
-                            href="/features"
-                            className="text-sm font-medium hover:text-primary transition-colors p-3 rounded-lg hover:bg-muted"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                            Features
-                        </Link>
-                        <Link
-                            href="/mobile"
-                            className="text-sm font-medium hover:text-primary transition-colors p-3 rounded-lg hover:bg-muted"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                            Mobile App
-                        </Link>
+            {/* Mobile Menu Overlay */}
+            <div
+                className={`fixed inset-0 z-[60] transition-all duration-500 lg:hidden ${
+                    isMobileMenuOpen ? "visible" : "invisible"
+                }`}
+            >
+                {/* Backdrop */}
+                <div
+                    className={`absolute inset-0 bg-[#2A2420]/60 backdrop-blur-sm transition-opacity duration-500 ${
+                        isMobileMenuOpen ? "opacity-100" : "opacity-0"
+                    }`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                />
 
-                        {/* Mobile Resources Section */}
-                        <div className="py-2 space-y-1">
-                            <div className="text-xs font-semibold text-muted-foreground px-3 uppercase tracking-wider">Resources</div>
-                            {resources.map((item) => (
+                {/* Slide-in Panel */}
+                <div
+                    className={`absolute top-0 right-0 w-[300px] h-full bg-[#F8F5EF] shadow-2xl transition-transform duration-500 ease-out flex flex-col ${
+                        isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+                    }`}
+                >
+                    <div className="p-6 flex-grow flex flex-col">
+                        {/* Close button */}
+                        <div className="flex justify-end mb-10">
+                            <button
+                                onClick={() => setIsMobileMenuOpen(false)}
+                                className="p-2 text-[#2A2420]/70 hover:text-[#C8823A] transition-colors bg-white rounded-full shadow-sm"
+                            >
+                                <X size={24} />
+                            </button>
+                        </div>
+
+                        {/* Mobile Logo */}
+                        <div className="relative w-[180px] h-[55px] mb-10 mx-auto">
+                            <Image 
+                                src="/images/logo-nav.png" 
+                                alt="Meru Garden Lodge" 
+                                fill 
+                                className="object-contain"
+                            />
+                        </div>
+
+                        {/* Mobile Nav Links */}
+                        <nav className="flex flex-col gap-1 items-center">
+                            {navLinks.map((link) => (
                                 <Link
-                                    key={item.name}
-                                    href={item.href}
-                                    className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted text-sm font-medium"
+                                    key={link.name}
+                                    href={link.href}
+                                    className="text-[#2A2420] hover:text-[#C8823A] text-2xl py-3 px-4 transition-all w-full text-center"
+                                    style={{ fontFamily: "var(--font-serif), Cormorant Garamond, serif" }}
                                     onClick={() => setIsMobileMenuOpen(false)}
                                 >
-                                    <item.icon className="w-4 h-4 text-primary" />
-                                    {item.name}
+                                    {link.name}
                                 </Link>
                             ))}
-                        </div>
+                        </nav>
 
-                        <Link
-                            href="/company"
-                            className="text-sm font-medium hover:text-primary transition-colors p-3 rounded-lg hover:bg-muted"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                            Company
-                        </Link>
-                        <Link
-                            href="/contact"
-                            className="text-sm font-medium hover:text-primary transition-colors p-3 rounded-lg hover:bg-muted"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                            Contact
-                        </Link>
-
-                        <div className="p-2 pt-4 border-t border-border/50">
-                            <Dialog>
-                                <DialogTrigger asChild>
-                                    <Button className="w-full justify-center h-12 text-lg rounded-xl bg-foreground text-background hover:bg-foreground/90">
-                                        Book a Demo
-                                    </Button>
-                                </DialogTrigger>
-                                <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
-                                    <DialogHeader>
-                                        <DialogTitle>Book a Live Demo</DialogTitle>
-                                        <div className="text-sm text-muted-foreground">
-                                            tell us a bit about yourself and we&apos;ll show you how Pay-R works.
-                                        </div>
-                                    </DialogHeader>
-                                    <DemoRequestForm />
-                                </DialogContent>
-                            </Dialog>
+                        <div className="mt-auto pt-8 flex flex-col gap-4">
+                            <a
+                                href="tel:+255123456789"
+                                className="flex items-center justify-center gap-2 w-full py-4 bg-white text-[#2A2420] text-sm uppercase tracking-[1.5px] font-semibold border border-[#E5E0D8] transition-colors hover:border-[#2A2420]"
+                                style={{ fontFamily: "var(--font-sans), Inter, sans-serif" }}
+                            >
+                                <Phone className="w-4 h-4" />
+                                Call Us
+                            </a>
+                            <Link
+                                href="/book-now"
+                                className="flex items-center justify-center gap-2 w-full py-4 bg-[#C8823A] text-white text-sm uppercase tracking-[1.5px] font-semibold hover:bg-[#1A4D2E] transition-colors"
+                                onClick={() => setIsMobileMenuOpen(false)}
+                                style={{ fontFamily: "var(--font-sans), Inter, sans-serif" }}
+                            >
+                                <Calendar className="w-4 h-4" />
+                                Book Now
+                            </Link>
                         </div>
                     </div>
-                )}
-            </header>
-        </div>
+                </div>
+            </div>
+        </>
     );
 }

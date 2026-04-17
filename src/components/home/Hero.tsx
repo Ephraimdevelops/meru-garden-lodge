@@ -1,113 +1,153 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Play } from "lucide-react";
-import { useRef } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import NextImage from "next/image";
-import { DemoRequestForm } from "@/components/forms/DemoRequestForm";
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+
+const slides = [
+    {
+        id: 1,
+        image: "/images/image.png",
+        label: "WELCOME TO MERU GARDEN LODGE",
+        headline: "A Garden Sanctuary\nBeneath Mount Meru",
+        supporting: "Wake up to mountain views, birdsong, and the quiet rhythm of nature — just outside Arusha.",
+        ctas: [
+            { text: "Book Your Stay", href: "#rooms", primary: true },
+            { text: "Explore the Lodge", href: "#why-meru", primary: false }
+        ]
+    },
+    {
+        id: 2,
+        image: "/images/lodge/pool-mountain.png",
+        label: "YOUR SAFARI STARTS HERE",
+        headline: "Minutes from Arusha.\nGateway to Tanzania's Greatest Parks.",
+        supporting: "Seamless access to Serengeti, Ngorongoro, Tarangire, and Lake Manyara — without the city noise.",
+        ctas: [
+            { text: "Plan Your Stay", href: "#rooms", primary: true },
+            { text: "View Experiences", href: "#experiences", primary: false }
+        ]
+    },
+    {
+        id: 3,
+        image: "/images/lodge/culture-corner.png",
+        label: "AUTHENTIC MERU EXPERIENCE",
+        headline: "Rooted in Culture.\nDesigned for Connection.",
+        supporting: "Discover Meru traditions, coffee journeys, and local stories — all within your stay.",
+        ctas: [
+            { text: "Discover Culture", href: "#culture", primary: true },
+            { text: "Learn More", href: "#why-meru", primary: false }
+        ]
+    },
+    {
+        id: 4,
+        image: "/images/lodge/coffee-tour.png",
+        label: "GARDEN LIVING",
+        headline: "Slow Evenings, Fresh Flavours,\nOpen Skies",
+        supporting: "Enjoy breakfast in the garden, local cuisine, and peaceful nights by the fire under African skies.",
+        ctas: [
+            { text: "View Amenities", href: "#facilities", primary: true },
+            { text: "Book Direct", href: "#book", primary: false }
+        ]
+    }
+];
 
 export function Hero() {
-    const ref = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: ref,
-        offset: ["start start", "end start"],
-    });
+    const [currentSlide, setCurrentSlide] = useState(0);
 
-    const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-    const opacity = useTransform(scrollYProgress, [0.5, 0.9], [1, 0]);
-
-
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setCurrentSlide((prev) => (prev + 1) % slides.length);
+        }, 6000); // 6 seconds
+        return () => clearInterval(timer);
+    }, []);
 
     return (
-        <section ref={ref} className="relative min-h-[120vh] flex items-center justify-center overflow-hidden pt-44 md:pt-48 pb-16">
-            {/* Cinematic Background */}
-            <div className="absolute inset-0 bg-background -z-20" />
-            <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-[0.03] dark:opacity-[0.05] -z-10" />
+        <section id="hero" className="relative h-screen min-h-[700px] w-full overflow-hidden bg-[#0A2617]">
+            <AnimatePresence mode="sync">
+                {slides.map((slide, index) => (
+                    index === currentSlide && (
+                        <motion.div
+                            key={slide.id}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 1.5, ease: "easeInOut" }}
+                            className="absolute inset-0 z-0"
+                        >
+                            <Image
+                                src={slide.image}
+                                alt={slide.headline}
+                                fill
+                                priority={index === 0}
+                                className="object-cover ken-burns"
+                            />
+                            {/* Gradient overlays aiming for left-aligned text readability */}
+                            <div className="absolute inset-0 bg-gradient-to-r from-[#0A2617]/80 via-[#0A2617]/40 to-transparent" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#0A2617]/90 via-transparent to-transparent" />
+                        </motion.div>
+                    )
+                ))}
+            </AnimatePresence>
 
-            {/* Ambient Glows */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-primary/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-[800px] h-[600px] bg-purple-500/5 rounded-full blur-[100px] -z-10 pointer-events-none" />
+            {/* Left Aligned Content */}
+            <div className="relative z-10 h-full flex flex-col justify-center px-6 md:px-16 lg:px-24 max-w-7xl mx-auto">
+                <AnimatePresence mode="wait">
+                    <motion.div
+                        key={currentSlide}
+                        initial={{ opacity: 0, x: -30 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: 30 }}
+                        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+                        className="flex flex-col items-start max-w-3xl"
+                    >
+                        {/* Label */}
+                        <p className="text-[#B8854B] text-[11px] md:text-xs tracking-[5px] uppercase font-semibold mb-6"
+                            style={{ fontFamily: "var(--font-sans), Inter, sans-serif" }}>
+                            {slides[currentSlide].label}
+                        </p>
 
-            <div className="container mx-auto px-4 md:px-6 relative z-10 flex flex-col items-center text-center">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-                    className="max-w-5xl mx-auto"
-                >
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/50 backdrop-blur-md border border-border/50 text-muted-foreground text-sm mb-10 shadow-sm hover:bg-secondary/80 transition-colors cursor-default">
-                        <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#41A1E1] opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#41A1E1]"></span>
-                        </span>
-                        New: AI-Powered Payroll Automation
-                    </div>
+                        {/* Headline */}
+                        <h1 className="text-4xl md:text-5xl lg:text-[70px] text-white leading-[1.1] mb-6 font-light whitespace-pre-line"
+                            style={{ fontFamily: "var(--font-serif), Cormorant Garamond, serif" }}>
+                            {slides[currentSlide].headline}
+                        </h1>
 
-                    <h1 className="text-5xl md:text-7xl font-medium tracking-tight text-foreground mb-8 leading-[1.1]">
-                        The HR platform to manage <br />
-                        your entire workforce — <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#41A1E1] via-purple-600 to-[#41A1E1] animate-gradient bg-300%">
-                            all in one system.
-                        </span>
-                    </h1>
+                        {/* Supporting Text */}
+                        <p className="text-white/90 text-lg md:text-xl font-light mb-10 leading-[1.8] max-w-2xl"
+                            style={{ fontFamily: "var(--font-sans), Inter, sans-serif" }}>
+                            {slides[currentSlide].supporting}
+                        </p>
 
-                    <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed font-light">
-                        A complete, modern HR solution built to simplify every part of workforce management.
-                    </p>
+                        {/* CTAs */}
+                        <div className="flex flex-col sm:flex-row items-start gap-4">
+                            {slides[currentSlide].ctas.map((cta, i) => (
+                                <a
+                                    key={i}
+                                    href={cta.href}
+                                    className={`${
+                                        cta.primary ? "btn-amber" : "btn-outline-white border-white/30 hover:bg-white/10"
+                                    } min-w-[200px] text-center`}
+                                >
+                                    {cta.text}
+                                </a>
+                            ))}
+                        </div>
+                    </motion.div>
+                </AnimatePresence>
+            </div>
 
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-24">
-                        <Dialog>
-                            <DialogTrigger asChild>
-                                <Button size="lg" className="h-16 px-10 text-lg rounded-full bg-gradient-to-r from-primary to-blue-600 text-white hover:shadow-2xl hover:shadow-primary/50 transition-all hover:scale-[1.02] border-2 border-white/10 ring-4 ring-primary/20">
-                                    Book a Demo <ArrowRight className="ml-2 h-5 w-5" />
-                                </Button>
-                            </DialogTrigger>
-                            <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
-                                <DialogHeader>
-                                    <DialogTitle>Book a Live Demo</DialogTitle>
-                                    <div className="text-sm text-muted-foreground">
-                                        tell us a bit about yourself and we&apos;ll show you how Pay-R works.
-                                    </div>
-                                </DialogHeader>
-                                <DemoRequestForm />
-                            </DialogContent>
-                        </Dialog>
-
-                        <Dialog>
-                            <DialogTrigger asChild>
-                                <Button variant="outline" size="lg" className="h-16 px-10 text-lg rounded-full border-border/50 text-foreground hover:bg-secondary/50 backdrop-blur-sm transition-all group">
-                                    <Play className="mr-2 h-5 w-5 fill-current group-hover:scale-110 transition-transform" /> Watch Video
-                                </Button>
-                            </DialogTrigger>
-                            <DialogContent className="sm:max-w-[800px] p-0 overflow-hidden bg-black border-none">
-                                <div className="aspect-video w-full bg-slate-900 flex items-center justify-center">
-                                    <p className="text-white/50">Video Player Placeholder</p>
-                                </div>
-                            </DialogContent>
-                        </Dialog>
-                    </div>
-                </motion.div>
-
-                <motion.div
-                    style={{ y, opacity }}
-                    className="relative w-full max-w-7xl mx-auto perspective-1000"
-                >
-                    <div className="relative rounded-2xl overflow-hidden border border-white/20 dark:border-white/10 shadow-2xl shadow-[#41A1E1]/10 bg-white/40 dark:bg-black/40 backdrop-blur-xl transform rotate-x-12 hover:rotate-x-0 transition-transform duration-1000 ease-out group">
-                        <NextImage
-                            src="/images/dashboard-preview.jpg"
-                            alt="Pay-R Dashboard Preview"
-                            width={1400}
-                            height={900}
-                            className="w-full h-auto object-cover"
-                            priority
-                        />
-
-                        {/* Reflection Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent pointer-events-none" />
-                    </div>
-                </motion.div>
+            {/* Slide Navigation Dots */}
+            <div className="absolute bottom-10 left-6 md:left-16 lg:left-24 z-20 flex gap-3">
+                {slides.map((_, i) => (
+                    <button
+                        key={i}
+                        onClick={() => setCurrentSlide(i)}
+                        className={`transition-all duration-500 rounded-full ${
+                            i === currentSlide ? "w-8 h-1.5 bg-[#B8854B]" : "w-1.5 h-1.5 bg-white/40 hover:bg-white/70"
+                        }`}
+                        aria-label={`Go to slide ${i + 1}`}
+                    />
+                ))}
             </div>
         </section>
     );

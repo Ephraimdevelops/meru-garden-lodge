@@ -1,20 +1,27 @@
 import type { Metadata } from "next";
-import { Raleway } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import ConvexClientProvider from "@/components/ConvexClientProvider";
+import { WhatsAppWidget } from "@/components/layout/WhatsAppWidget";
 
-
-
-import { ThemeProvider } from "@/components/theme-provider";
-
-const raleway = Raleway({
-  variable: "--font-raleway",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-serif",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://pay-r.net'),
-  title: "Pay-R | Global Payroll & HR Platform",
+  metadataBase: new URL('https://merugardenlodge.com'),
+  title: "Meru Garden Lodge | Cultural Garden Lodge in Tengeru, Arusha",
+  description: "Where Mount Meru meets authentic Africa. A cultural garden lodge — your gateway to Serengeti, Ngorongoro & Kilimanjaro. 8 spacious rooms, B&B, pool, and Meru heritage.",
   icons: {
     icon: [
       { url: '/images/favicon-light.png', media: '(prefers-color-scheme: light)' },
@@ -22,18 +29,17 @@ export const metadata: Metadata = {
     ],
     apple: '/images/favicon-light.png',
   },
-  description: "Revolutionize your Payroll & HR. Streamlined Employee Overview, Allowances, Deductions, and Reporting.",
   openGraph: {
-    title: "Pay-R | Global Payroll & HR Platform",
-    description: "Revolutionize your Payroll & HR. Streamlined Employee Overview, Allowances, Deductions, and Reporting.",
-    url: "https://pay-r.net",
-    siteName: "Pay-R",
+    title: "Meru Garden Lodge | Cultural Garden Lodge in Tengeru, Arusha",
+    description: "Where Mount Meru meets authentic Africa. A cultural garden lodge — your gateway to Serengeti, Ngorongoro & Kilimanjaro.",
+    url: "https://merugardenlodge.com",
+    siteName: "Meru Garden Lodge",
     images: [
       {
         url: "/images/social-share.png",
         width: 1200,
         height: 630,
-        alt: "Pay-R Dashboard Preview",
+        alt: "Meru Garden Lodge — Cultural Garden Lodge in Tengeru, Arusha",
       },
     ],
     locale: "en_US",
@@ -41,8 +47,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pay-R | Global Payroll & HR Platform",
-    description: "Revolutionize your Payroll & HR. Streamlined Employee Overview, Allowances, Deductions, and Reporting.",
+    title: "Meru Garden Lodge | Cultural Garden Lodge in Tengeru, Arusha",
+    description: "Where Mount Meru meets authentic Africa. A cultural garden lodge — your gateway to Serengeti, Ngorongoro & Kilimanjaro.",
     images: ["/images/social-share.png"],
   },
 };
@@ -54,19 +60,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${raleway.variable} antialiased font-sans`}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <ConvexClientProvider>
-            {children}
-          </ConvexClientProvider>
-        </ThemeProvider>
+      <body className={`${cormorant.variable} ${inter.variable} antialiased`}>
+        <ConvexClientProvider>
+          {children}
+          <WhatsAppWidget />
+        </ConvexClientProvider>
       </body>
     </html>
   );

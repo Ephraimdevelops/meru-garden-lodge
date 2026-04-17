@@ -22,7 +22,7 @@ export function CTA() {
                     Ready to transform your HR?
                 </h2>
                 <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto font-light leading-relaxed">
-                    Join thousands of modern companies that trust Pay-R to manage their most valuable asset — their people.
+                    Join thousands of modern companies that trust Meru Garden Lodge to manage their most valuable asset — their people.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
@@ -36,7 +36,7 @@ export function CTA() {
                             <DialogHeader>
                                 <DialogTitle>Book a Live Demo</DialogTitle>
                                 <div className="text-sm text-muted-foreground">
-                                    See how Pay-R can transform your HR operations.
+                                    See how Meru Garden Lodge can transform your HR operations.
                                 </div>
                             </DialogHeader>
                             <DemoRequestForm />

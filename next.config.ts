@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   images: {
     remotePatterns: [
       {
@@ -11,6 +12,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "doting-magpie-716.convex.cloud",
       },
+      {
+        protocol: "https",
+        hostname: "quixotic-spaniel-765.convex.cloud",
+      }
     ],
   },
 };

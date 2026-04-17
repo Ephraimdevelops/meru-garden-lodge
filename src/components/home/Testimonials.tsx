@@ -1,107 +1,111 @@
 "use client";
 
-import Image from "next/image";
-import { cn } from "@/lib/utils";
-
-const clients = [
-    { name: "Grumeti Expeditions", logo: "/images/clients/grumeti.png" },
-    { name: "University of Arusha", logo: "/images/clients/uoa.png" },
-    { name: "Bumaco Insurance", logo: "/images/clients/bumaco.png" },
-    { name: "Epyvate & Fortune", logo: "/images/clients/epyvate.png" },
-    { name: "Maendeleo Bank", logo: "/images/clients/maendeleo.jpg" },
-];
-
-const testimonials = [
-    {
-        quote: "Pay-R has completely transformed how we handle payroll. It used to take days, now it takes minutes.",
-        author: "Sarah Chen",
-        role: "VP of People",
-        company: "TechFlow",
-        image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=faces"
-    },
-    {
-        quote: "The best HR software we've used. The interface is beautiful and the employees actually love using it.",
-        author: "Michael Ross",
-        role: "Founder",
-        company: "StartScale",
-        image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=faces"
-    },
-    {
-        quote: "Compliance was a nightmare for us before. Pay-R handles it all automatically. A lifesaver.",
-        author: "Jessica Wu",
-        role: "HR Director",
-        company: "GlobalCorp",
-        image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=faces"
-    },
-];
+import { useEffect, useRef } from "react";
+import { Star, ExternalLink } from "lucide-react";
 
 export function Testimonials() {
+    const sectionRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+        const els = sectionRef.current?.querySelectorAll(".reveal");
+        els?.forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
+    }, []);
+
+    const reviews = [
+        {
+            quote: "A hidden gem near Arusha! The garden is stunning, the rooms are spacious and clean, and the host made us feel truly welcome. Best transit stay we've ever had.",
+            name: "Sarah M.",
+            country: "United Kingdom",
+            source: "TripAdvisor",
+        },
+        {
+            quote: "We loved the Meru cultural experience — the food, the artefacts, learning about the local tribe. This is so much more than just a place to sleep before safari.",
+            name: "Thomas K.",
+            country: "Germany",
+            source: "Google",
+        },
+        {
+            quote: "Perfect location between Arusha and the national parks. Beautiful pool, amazing breakfast, and the coffee tour was a highlight of our entire Tanzania trip!",
+            name: "Jessica L.",
+            country: "United States",
+            source: "TripAdvisor",
+        },
+    ];
+
     return (
-        <section className="py-20 md:py-28 bg-background relative overflow-hidden">
-            {/* Background Accent */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] -z-10" />
-
-            <div className="container mx-auto px-4 md:px-6">
+        <section id="testimonials" ref={sectionRef} className="section-padding" style={{ backgroundColor: "#F8F5EF" }}>
+            <div className="container mx-auto px-5 md:px-8">
                 {/* Section Header */}
-                <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-5xl font-medium text-foreground mb-4 tracking-tight">
-                        Trusted by innovative teams
+                <div className="text-center max-w-3xl mx-auto mb-14 reveal">
+                    <p className="section-label">Guest Voices</p>
+                    <h2 className="text-4xl md:text-5xl lg:text-[56px] mb-4"
+                        style={{ fontFamily: "var(--font-serif), Cormorant Garamond, serif", color: "#2A2420" }}>
+                        What our guests say
                     </h2>
-                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-light">
-                        Join thousands of companies building better workplaces with Pay-R.
-                    </p>
+                    <div className="editorial-divider" />
                 </div>
 
-                {/* Client Logos - Compact Strip */}
-                <div className="flex items-center justify-center gap-6 md:gap-10 mb-16 flex-wrap">
-                    {clients.map((client, index) => (
+                {/* Review Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 max-w-6xl mx-auto">
+                    {reviews.map((review, i) => (
                         <div
-                            key={index}
-                            className="relative w-20 h-10 md:w-24 md:h-12 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+                            key={i}
+                            className="reveal bg-white p-10 border border-[#E5E0D8]/60 hover:border-[#C8823A]/30 transition-all duration-500 flex flex-col justify-between"
+                            style={{ transitionDelay: `${i * 120}ms` }}
                         >
-                            <Image
-                                src={client.logo}
-                                alt={client.name}
-                                fill
-                                className="object-contain"
-                            />
-                        </div>
-                    ))}
-                </div>
-
-                {/* Testimonial Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {testimonials.map((testimonial, index) => (
-                        <div
-                            key={index}
-                            className={cn(
-                                "p-8 rounded-2xl",
-                                "bg-card/50 backdrop-blur-sm border border-border/50",
-                                "hover:border-border hover:bg-card/80",
-                                "transition-all duration-300 hover:-translate-y-1",
-                                "flex flex-col justify-between"
-                            )}
-                        >
-                            <p className="text-lg text-foreground/80 font-light leading-relaxed mb-8">
-                                &quot;{testimonial.quote}&quot;
-                            </p>
-
-                            <div className="flex items-center gap-4">
-                                <div className="relative w-12 h-12 rounded-full overflow-hidden bg-muted">
-                                    <Image
-                                        src={testimonial.image}
-                                        alt={testimonial.author}
-                                        fill
-                                        className="object-cover"
-                                    />
+                            <div>
+                                {/* Stars */}
+                                <div className="flex justify-center gap-1.5 mb-8">
+                                    {[...Array(5)].map((_, s) => (
+                                        <Star key={s} className="w-5 h-5 fill-[#C8823A] text-[#C8823A]" />
+                                    ))}
                                 </div>
-                                <div>
-                                    <div className="font-medium text-foreground">{testimonial.author}</div>
-                                    <div className="text-sm text-muted-foreground">{testimonial.role}, {testimonial.company}</div>
-                                </div>
+
+                                {/* Quote */}
+                                <p
+                                    className="text-[#6B635B] text-[17px] leading-[1.8] mb-10 text-center italic"
+                                    style={{ fontFamily: "var(--font-serif), Cormorant Garamond, serif" }}
+                                >
+                                    &ldquo;{review.quote}&rdquo;
+                                </p>
+                            </div>
+
+                            {/* Guest Info */}
+                            <div className="text-center">
+                                <div className="w-10 h-[1px] bg-[#E5E0D8] mx-auto mb-5" />
+                                <p className="uppercase tracking-[2px] font-semibold text-[11px] text-[#2A2420] mb-1" style={{ fontFamily: "var(--font-sans), Inter, sans-serif" }}>
+                                    {review.name}
+                                </p>
+                                <p className="text-xs text-[#6B635B] italic" style={{ fontFamily: "var(--font-serif), Cormorant Garamond, serif" }}>
+                                    {review.country}
+                                </p>
                             </div>
                         </div>
                     ))}
+                </div>
+
+                {/* TripAdvisor Link */}
+                <div className="text-center reveal">
+                    <a
+                        href="https://www.tripadvisor.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-[#C8823A] font-semibold text-sm hover:text-[#2A2420] transition-colors uppercase tracking-[1px]"
+                        style={{ fontFamily: "var(--font-sans), Inter, sans-serif" }}
+                    >
+                        Read more reviews on TripAdvisor <ExternalLink className="w-4 h-4" />
+                    </a>
                 </div>
             </div>
         </section>
